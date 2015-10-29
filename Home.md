@@ -79,4 +79,4 @@ One issue confronted with the Twitter SDK is the cancel callback. When the user 
 ### Final Words
 
 This implementation uses a unified callbacks interface for any social provider to be introduced in the future. Later on we will be adding the Google+ option.
-I must admit that this [repository](https://github.com/andrebts/login-basics)inspired us to push this solution! We move away from using the custom buttons provided by the SDK, and implemented the wrapped functionality.
+I must admit that this [repository](https://github.com/andrebts/login-basics) inspired us to push this solution! We move away from using the custom buttons provided by the SDK, and implemented the wrapped functionality.
