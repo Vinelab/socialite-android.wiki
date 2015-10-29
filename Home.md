@@ -18,7 +18,9 @@ Before checking the solution, few steps are needed:
 
 2. Generate a Hashkey from the machine used in development, and add the Hashkey to the Settings console of the Facebook application.
 
-3. Add the Facebook SDK dependency in the gradle file (**compile 'com.facebook.android:facebook-android-sdk:4.7.0'**).
+3. Add the Facebook SDK dependency in the gradle file.
+
+`compile 'com.facebook.android:facebook-android-sdk:4.7.0'`
 
 4. Add the internet permission and the meta-data definition to the manifest file. In the Login (or Sharing) case, add also the definition of the Facebook activity.
 
@@ -72,4 +74,9 @@ Just like the previous integration, few steps are required before in order to im
 
 Once set, the same Facebook flow is applied. Don't forget to forward the login results in **onActivityResult** to the provider.
 
-One issue confronted with the Twitter SDK is the cancel callback. When the user hits the cancel button on the authorization page, the SDK treats this result as an error. We tried to find a workaround for it, like interception the result in **onActivityResult**, but we found no luck. 
+One issue confronted with the Twitter SDK is the cancel callback. When the user hits the cancel button on the authorization page, the SDK treats this result as an error. We tried to find a workaround for it, like interception the result in **onActivityResult**, but we found no luck.
+
+### Final Words
+
+This implementation uses a unified callbacks interface for any social provider to be introduced in the future. Later on we will be adding the Google+ option.
+I must admit that this [repository](https://github.com/andrebts/login-basics)inspired us to push this solution! We move away from using the custom buttons provided by the SDK, and implemented the wrapped functionality.
