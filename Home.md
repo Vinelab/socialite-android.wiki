@@ -18,21 +18,24 @@ Before checking the solution, few steps are needed:
 
 2. Generate a Hashkey from the machine used in development, and add the Hashkey to the Settings console of the Facebook application.
 
-3. Add the Facebook SDK dependency in the gradle file.
-
-`compile 'com.facebook.android:facebook-android-sdk:4.7.0'`
+3. Add the Facebook SDK dependency in the gradle.   
+    ```
+    compile 'com.facebook.android:facebook-android-sdk:4.7.0'    
+    ```
 
 4. Add the internet permission and the meta-data definition to the manifest file. In the Login (or Sharing) case, add also the definition of the Facebook activity.
 
-        <meta-data
-            android:name="com.facebook.sdk.ApplicationId"
-            android:value="@string/facebook_app_id" />
+```xml
+<meta-data
+	android:name="com.facebook.sdk.ApplicationId"
+    android:value="@string/facebook_app_id" />
 
-        <activity
-            android:name="com.facebook.FacebookActivity"
-            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
-            android:label="@string/app_name"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+<activity
+	android:name="com.facebook.FacebookActivity"
+	android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
+	android:label="@string/app_name"
+	android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+```
 
 Once set, initialize the Facebook provider, and trigger the login request when ready. The **LoginActivity** shows a simple implementation for Facebook login. First a check made whether the user has an active session already, and request to login if that's not the case:
  
@@ -60,17 +63,18 @@ Just like the previous integration, few steps are required before in order to im
 
 2. Add the Twitter dependency to the gradle file. 
 
-`repositories {
+```
+repositories {
     mavenCentral()
     maven { url 'https://maven.fabric.io/repo' }
-}`
+}
 
-`dependencies {
+dependencies {
     compile('com.twitter.sdk.android:twitter-core:1.6.0@aar') {
         transitive = true;
     }
 }
-`
+```
 
 Once set, the same Facebook flow is applied. Don't forget to forward the login results in **onActivityResult** to the provider.
 
@@ -79,4 +83,4 @@ One issue confronted with the Twitter SDK is the cancel callback. When the user 
 ### Final Words
 
 This implementation uses a unified callbacks interface for any social provider to be introduced in the future. Later on we will be adding the Google+ option.
-I must admit that this [repository](https://github.com/andrebts/login-basics) inspired us to push this solution! We move away from using the custom buttons provided by the SDK, and implemented the wrapped functionality.
+I must admit that this [repository](https://github.com/andrebts/login-basics) inspired us to push this solution! We moved away from using the custom buttons provided by the SDK, and implemented the wrapped functionality.
