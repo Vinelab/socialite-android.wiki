@@ -70,9 +70,7 @@ Both requests will return a `success` flag as a result.
 
 The [comments social plugin](https://developers.facebook.com/docs/plugins/comments/) is designed to be used on the Front-End side (web). It doesn't have any support to be used on mobile platforms.
 
-The easiest way to integrate this plugin on mobiles is to load the web plugin in a WebView. This solution will break the UX flow in an application for many reasons, which won't be discussed in this wiki.
-
-Also this plugin does not allow adding comments through _Graph_ requests. It will say it's not designed this way! So what did we do? 
+The easiest way to integrate this plugin on mobiles is to load the web plugin in a WebView. This solution will break the UX flow in an application for many reasons, which won't be discussed in this wiki. So what did we do? 
 
 1. Make a _graph_ call to fetch the node object needed.
 2. Use the node ID fetched in the described behavior above.
@@ -84,3 +82,7 @@ To address an external link as a node, first we need to get it's Facebook identi
 `GET graph/id=[link]
 
 No node or edge are set, only an `id` parameter is used. The response will be an open graph object (`og_object`) holding some info along with the identifier of the link on the API.
+
+#### Drawbacks
+
+This plugin does not allow adding comments through _Graph_ requests. It will say it's not designed this way! The only interaction the user can make is posting/deleting a like.
